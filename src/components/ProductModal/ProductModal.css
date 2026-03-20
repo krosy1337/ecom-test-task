@@ -1,12 +1,13 @@
 .product-modal__image {
-  max-height: 400px;
+  height: 400px;
+  object-fit: cover;
 
-  display: block;
+  width: 100%;
 
   margin: 0 auto;
 
   @media (max-width: 1024px) {
-    max-height: 200px;
+    height: 200px;
   }
 }
 

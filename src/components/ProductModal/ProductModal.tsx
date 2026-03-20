@@ -1,21 +1,31 @@
+import { ShoppingCartOutlined } from "@ant-design/icons";
 import { Button, Modal } from "antd";
-import type { Product } from "../../App";
+import type { Product } from "../../api";
 import "./ProductModal.css";
 
 interface ProductModalProps {
-  product: Product;
+  product: Product | null;
   isOpen: boolean;
   onClose: () => void;
 }
 
 export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
+  if (product === null) {
+    return null;
+  }
+
   return (
     <Modal
       open={isOpen}
       onCancel={onClose}
       width={500}
       footer={[
-        <Button type="primary" onClick={onClose}>
+        <Button
+          icon={<ShoppingCartOutlined />}
+          type="primary"
+          onClick={onClose}
+          key="buy"
+        >
           Купить
         </Button>,
       ]}
@@ -24,6 +34,7 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
         className="product-modal__image"
         src={product.image}
         alt={product.title}
+        key={product.id}
       />
       <div className="product-modal__properties">
         <div>Название: {product.title}</div>

@@ -1,0 +1,25 @@
+.product-card__title {
+  font-size: 16px;
+  margin: 0 0 8px;
+
+  text-align: left;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+.product-card__price {
+  font-weight: 700;
+  font-size: 18px;
+  text-align: left;
+}
+
+.product-card__image {
+  height: 200px;
+  object-fit: cover;
+}
